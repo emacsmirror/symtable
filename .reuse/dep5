@@ -1,0 +1,8 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: SymTable
+Upstream-Contact: flandrew <https://keyoxide.org/191F5B3E212EF1E515C19918AF32B9A5C1CCCB2D>
+Source: https://git.sr.ht/~flandrew/symtable
+
+Files: in/* out/* dev/in/* dev/out/*
+Copyright: flandrew <https://keyoxide.org/191F5B3E212EF1E515C19918AF32B9A5C1CCCB2D>
+License: GPL-3.0-or-later

@@ -1,0 +1,96 @@
+#+title: SymTable
+#+options: prop:nil  num:nil  eval:no  -:nil  toc:nil
+#+toc: headlines t
+
+* Overview
+:PROPERTIES:
+:custom_id: overview
+:END:
+
+SymTable is a simple tool to convert a specific kind of hash table into another.
+
+It was originally developed to deal with a specific problem where keys are package names and values are a list of symbols defined by that package. More generally, when every value of the input is a list, the output has as keys every element of these lists (as strings), and as values a list of the keys originally associated with them (as symbols).
+
+SymTable also has functions to search the result table using regular expressions.
+
+* Examples
+:PROPERTIES:
+:custom_id: examples
+:END:
+
+#+name: examples-symtable-h-make
+#+begin_src emacs-lisp :exports code :eval no
+;;;; Input may be formatted as symbol or string
+(h= (symtable-h-make (h* 'pack-a  '(pack-a-foo pack-a-bar)
+                         'pack-b  '(pack-b-qux pack-b-woo)))
+    (symtable-h-make (h* 'pack-a  '("pack-a-foo" "pack-a-bar")
+                         'pack-b  '("pack-b-qux" "pack-b-woo")))
+    (symtable-h-make (h* "pack-a" '(pack-a-foo pack-a-bar)
+                         "pack-b" '(pack-b-qux pack-b-woo)))
+    (symtable-h-make (h* "pack-a" '("pack-a-foo" "pack-a-bar")
+                         "pack-b" '("pack-b-qux" "pack-b-woo")))
+    (h* "pack-a-foo" '(pack-a)
+        "pack-a-bar" '(pack-a)
+        "pack-b-qux" '(pack-b)
+        "pack-b-woo" '(pack-b)))
+=> t
+
+;;;; Here, the same symbol is being defined in two packages
+(h= (symtable-h-make (h* 'pack-x '("pack-a-foo" "pack-a-bar")
+                         'pack-a '("pack-a-foo" "pack-w-woo")))
+    (h* "pack-a-foo" '(pack-a pack-x)
+        "pack-a-bar" '(pack-x)
+        "pack-w-woo" '(pack-a)))
+=> t
+
+;;;; From file to file
+(let ((in  (h-read-h "in/demo.el"))
+      (out (h-read-h "out/demo.el")))
+  (h= (symtable-h-make in)
+      out))
+=> t
+#+end_src
+
+To test a new input file, run =M-x symtable-select= (for example, with primitives.el).
+
+See dev/examples.el for query examples, since these depend on input and output files.
+
+* Install
+:PROPERTIES:
+:custom_id: install
+:END:
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
+
+Having downloaded and installed the package and its dependencies, adapt the configurations below to your =init.el= file.
+
+#+begin_src emacs-lisp
+(use-package symtable :demand t)
+#+end_src
+
+Alternatively:
+
+#+begin_src emacs-lisp
+(require 'symtable)
+#+end_src
+
+* Contributing
+:PROPERTIES:
+:custom_id: contributing
+:END:
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
+
+* License
+:PROPERTIES:
+:custom_id: license
+:END:
+
+This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].
+
+Therefore, license and copyright information can be found in:
+- each file's comment header, or
+- an adjacent file of the same name with the additional extension =.license=, or
+- the =.reuse/dep5= file
+
+The full text of the licenses can be found in the =LICENSES= subdirectory.
