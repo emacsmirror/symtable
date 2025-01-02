@@ -85,6 +85,7 @@
 
 (defcustom symtable-default-in "demo"
   "Default file basename for tests."
+  :package-version '(symtable "0.1.0")
   :group 'symtable
   :type  'string)
 
