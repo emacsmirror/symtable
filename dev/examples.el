@@ -55,8 +55,8 @@
 (require 'dash)
 (require 'ert)
 (require 'f)
-(require 'xht (->> (f-this-file)  f-parent  f-parent
-                   (f-expand "xht")))
+(require 'symtable (->> (f-this-file)  f-parent  f-parent
+                        (f-expand "symtable")))
 
 
 ;;;; Commands
