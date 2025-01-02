@@ -52,26 +52,26 @@
 ;;; Code:
 ;;;; Libraries
 
-(require 's)
 (require 'xht)       ; <---also by the author of this package
-(require 'dash)
-(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-version’, ‘lm-homepage’
+(require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-homepage’, ‘lm-version’, ‘lm-header’
 
 
 ;;;; Package metadata
 
-(defconst symtable--name "SymTable")
+(defvar symtable--name "SymTable")
 
-(defconst symtable--dot-el
+(defvar symtable--dot-el
   (format "%s.el" (file-name-sans-extension (eval-and-compile
                                               (or load-file-name
                                                   buffer-file-name)))))
-(defconst symtable--readme-org
+(defvar symtable--readme-org
   (expand-file-name "README.org" (file-name-directory symtable--dot-el)))
 
-(defconst symtable--summary  (lm-summary  symtable--dot-el))
-(defconst symtable--version  (lm-version  symtable--dot-el))
-(defconst symtable--homepage (lm-homepage symtable--dot-el))
+(defvar symtable--summary  (lm-summary   symtable--dot-el))
+(defvar symtable--homepage (lm-homepage  symtable--dot-el))
+(defvar symtable--version  (lm-with-file symtable--dot-el
+                             (or (lm-header "package-version")
+                                 (lm-version))))
 
 
 ;;;; Customizable variables
