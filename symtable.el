@@ -1,4 +1,4 @@
-;;; symtable.el --- Build and search symbols hash tables -*- lexical-binding: t -*-
+;;; symtable.el --- Build and search flat hash tables of symbols -*- lexical-binding: t -*-
 
 ;; SPDX-FileCopyrightText: © flandrew <https://flandrew.srht.site/listful>
 

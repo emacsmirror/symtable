@@ -1,5 +1,5 @@
 
-# SymTable — Build and search symbols hash tables
+# SymTable — Build and search flat hash tables of symbols
 
 [Read SymTable's README here](https://flandrew.srht.site/listful/sw-emacs-symtable.html).
 
