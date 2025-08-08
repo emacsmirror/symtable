@@ -278,12 +278,10 @@ This argument has no effect if HEADING is nil or not found."
          (pos (save-match-data
                 (save-excursion
                   (save-restriction
-                    (widen)
-                    (goto-char (point-max))
+                    (widen)  (goto-char (point-max))
                     (re-search-backward hrx nil t 1))))))
     (when pos
-      (widen)
-      (goto-char pos)
+      (widen)  (goto-char pos)
       (if (and narrow (fboundp 'org-narrow-to-subtree))
           (org-narrow-to-subtree)
         (recenter-top-bottom 1))
