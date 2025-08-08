@@ -70,6 +70,7 @@
 ;;;; Examples
 
 (exemplify-ert symtable-query-pre-demo
+  ;;;; Note: these depend on input and output files
   (symtable-query-pre-demo "global")    => '(dash llama xht)
   (symtable-query-pre-demo "")          => '(dash llama)
   (symtable-query-pre-demo "!")         => '(dash)
@@ -86,7 +87,7 @@
   (symtable-query-pre-demo "h*")        => '(xht)
   (symtable-query-pre-demo "xht")       => '(xht)
   (symtable-query-pre-demo "xht-")      => '(xht)
-  (symtable-query-pre-demo "smart") => '(smart-foo smart-foo-plus smart-forward)
+  (symtable-query-pre-demo "smart")     => '(smart-foo smart-foo-plus smart-forward)
   (symtable-query-pre-demo "smart-foo") => '(smart-foo smart-foo-plus)
   (symtable-query-pre-demo "smart-up")  => '(smart-forward)
   (symtable-query-pre-demo "sb")        => '(smart-bar)
@@ -98,6 +99,7 @@
   (symtable-query-pre-demo "no-exist")  => nil)
 
 (exemplify-ert symtable-query-rx-demo
+  ;;;; Note: these depend on input and output files
   (symtable-query-rx-demo "^global")  => '(dash llama xht)
   (symtable-query-rx-demo "mode$")    => '(dash llama xht)
   (symtable-query-rx-demo "^-each")   => '(dash)
@@ -106,7 +108,7 @@
   (symtable-query-rx-demo "-r$")      => '(dash xht)
   (symtable-query-rx-demo "each")     => '(dash xht)
   (symtable-query-rx-demo "--each")   => '(dash xht)
-  (symtable-query-rx-demo "a[r]t-") => '(smart-foo smart-foo-plus smart-forward)
+  (symtable-query-rx-demo "a[r]t-")   => '(smart-foo smart-foo-plus smart-forward)
   (symtable-query-rx-demo "no-exist") => nil)
 
 (exemplify-ert symtable-h-make
