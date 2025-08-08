@@ -9,7 +9,7 @@
 ;; Keywords:  lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.1.2-git
+;; Package-Version:  0.2-git
 ;; Package-Requires: ((emacs "26.1") (xht "1.0.5") (dash "2.15") (s "1.12"))
 ;;---------------------------------------------------------------------------
 
@@ -254,6 +254,20 @@ This argument has no effect if HEADING is nil or not found."
             (symtable--goto-org-heading heading narrow))
           (progress-reporter-done pr))
       (message "Couldn't find %s's README.org" symtable--name))))
+
+;;;###autoload
+(defun symtable-see-news ()
+  "See the News in symtable's README.org file."
+  (interactive)
+  (symtable-see-readme "News" 'narrow)
+  (symtable--display-org-subtree))
+
+(defun symtable--display-org-subtree ()
+  "Selectively display org subtree."
+  (let ((cmds '( outline-hide-subtree outline-show-children
+                 outline-next-heading outline-show-branches)))
+    (and (equal (mapcar #'fboundp cmds) '(t t t t))
+         (mapc #'funcall cmds))))
 
 (defun symtable--goto-org-heading (heading &optional narrow)
   "Navigate to org HEADING and optionally NARROW to it."
