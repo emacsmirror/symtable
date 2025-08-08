@@ -1,22 +1,209 @@
+#+options: prop:nil  num:nil  eval:no  -:nil  toc:nil  timestamp:nil
 #+title: SymTable
-#+options: prop:nil  num:nil  eval:no  -:nil  toc:nil
 #+toc: headlines t
 
 * Overview
 :PROPERTIES:
-:custom_id: overview
+:custom_id:          overview
 :END:
 
-SymTable is a simple tool to convert a specific kind of hash table into another.
+SymTable is a tool to convert a specific kind of flat hash table into another.
 
-It was originally developed to deal with a specific problem where keys are package names and values are a list of symbols defined by that package. More generally, when every value of the input is a list, the output has as keys every element of these lists (as strings), and as values a list of the keys originally associated with them (as symbols).
+It has a narrow focus; it deals with a very specific task.
+
+It transforms an input hash table where:
+- keys are package names
+- values are a list of symbols defined by that package
+
+into an output hash table where:
+- keys are every element of the input values' lists (as strings)
+- values are a list of the keys originally associated with them (as symbols)
 
 SymTable also has functions to search the result table using regular expressions.
 
-* Examples
+Usage examples? See:
+- [[#symtable-h-make][symtable-h-make]] for hash table input/output
+- [[#symtable-query-pre-demo][symtable-query-pre-demo]] and [[#symtable-query-rx-demo][symtable-query-rx-demo]] for prefix querying
+
+* Summary of callables
 :PROPERTIES:
-:custom_id: examples
+:custom_id:          summary-of-callables
 :END:
+
+Here's an overview of this package's callables:
+
+#+results:
+| Function                | Summary                                                       |
+|-------------------------+---------------------------------------------------------------|
+| [[#symtable-query-pre-demo][symtable-query-pre-demo]] | Return list of packages that have PREFIX.                     |
+| [[#symtable-query-rx-demo][symtable-query-rx-demo]]  | Return list of packages that have a symbol matching RX.       |
+|-------------------------+---------------------------------------------------------------|
+| [[#symtable-query-pre][symtable-query-pre]]      | Return list of HORHF packages that have PREFIX.               |
+|-------------------------+---------------------------------------------------------------|
+| [[#symtable-query-rx][symtable-query-rx]]       | Return list of HORHF packages that have a symbol matching RX. |
+|-------------------------+---------------------------------------------------------------|
+| [[#symtable-select][symtable-select]]         | Read H-FILE and convert it.                                   |
+|-------------------------+---------------------------------------------------------------|
+| [[#symtable-h-write][symtable-h-write]]        | Given HORHF, write HTABLE-FILE.                               |
+| [[#symtable-h-make][symtable-h-make]]         | Given HORHF in packsyms format, output sympacks hash table.   |
+|-------------------------+---------------------------------------------------------------|
+| [[#symtable-see-readme][symtable-see-readme]]     | Open symtable's README.org file.                              |
+| [[#symtable-see-news][symtable-see-news]]       | See the News in symtable's README.org file.                   |
+|-------------------------+---------------------------------------------------------------|
+
+They're described in more detail below.
+
+#+results:
+
+* Functions
+
+** Query and report
+
+*** Demos
+
+**** symtable-query-pre-demo =(prefix)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-query-pre-demo
+:END:
+
+Return list of packages that have PREFIX.
+
+For the meaning of PREFIX, see [[#symtable-query-pre][symtable-query-pre]].
+The table comes from out/%s.el, where %s is =symtable-default-in=.
+
+#+name: examples-symtable-query-pre-demo
+#+begin_src emacs-lisp :exports code :eval no
+;;;; Note: these depend on input and output files
+(symtable-query-pre-demo "global")    => '(dash llama xht)
+(symtable-query-pre-demo "")          => '(dash llama)
+(symtable-query-pre-demo "!")         => '(dash)
+(symtable-query-pre-demo "-")         => '(dash)
+(symtable-query-pre-demo "--")        => '(dash)
+(symtable-query-pre-demo "-each")     => '(dash)
+(symtable-query-pre-demo "-each-")    => '(dash)
+(symtable-query-pre-demo "-each-r")   => '(dash)
+(symtable-query-pre-demo "h")         => '(xht)
+(symtable-query-pre-demo "h-")        => '(xht)
+(symtable-query-pre-demo "h--")       => '(xht)
+(symtable-query-pre-demo "h=")        => '(xht)
+(symtable-query-pre-demo "h==")       => '(xht)
+(symtable-query-pre-demo "h*")        => '(xht)
+(symtable-query-pre-demo "xht")       => '(xht)
+(symtable-query-pre-demo "xht-")      => '(xht)
+(symtable-query-pre-demo "smart")     => '(smart-foo smart-foo-plus smart-forward)
+(symtable-query-pre-demo "smart-foo") => '(smart-foo smart-foo-plus)
+(symtable-query-pre-demo "smart-up")  => '(smart-forward)
+(symtable-query-pre-demo "sb")        => '(smart-bar)
+(symtable-query-pre-demo "sb/")       => '(smart-bar)
+(symtable-query-pre-demo "sb-")       => nil  ; no "-" separator with sb
+(symtable-query-pre-demo "h%")        => nil  ; no "h%" in xht
+(symtable-query-pre-demo "xh")        => nil  ;|it only matches at
+(symtable-query-pre-demo "sma")       => nil  ;|separator boundaries
+(symtable-query-pre-demo "no-exist")  => nil
+#+end_src
+
+**** symtable-query-rx-demo =(rx)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-query-rx-demo
+:END:
+
+Return list of packages that have a symbol matching RX.
+
+The table comes from out/%s.el, where %s is =symtable-default-in=.
+
+#+name: examples-symtable-query-rx-demo
+#+begin_src emacs-lisp :exports code :eval no
+;;;; Note: these depend on input and output files
+(symtable-query-rx-demo "^global")  => '(dash llama xht)
+(symtable-query-rx-demo "mode$")    => '(dash llama xht)
+(symtable-query-rx-demo "^-each")   => '(dash)
+(symtable-query-rx-demo "^-each-")  => '(dash)
+(symtable-query-rx-demo "^-each-r") => '(dash)
+(symtable-query-rx-demo "-r$")      => '(dash xht)
+(symtable-query-rx-demo "each")     => '(dash xht)
+(symtable-query-rx-demo "--each")   => '(dash xht)
+(symtable-query-rx-demo "a[r]t-")   => '(smart-foo smart-foo-plus smart-forward)
+(symtable-query-rx-demo "no-exist") => nil
+#+end_src
+
+*** Query prefixes
+
+**** symtable-query-pre =(horhf prefix)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-query-pre
+:END:
+
+Return list of HORHF packages that have PREFIX.
+
+HORHF is either a hash table or a file containing one.
+
+For KEYS and VALUES of HORHF, see [[#symtable-h-make][symtable-h-make]].
+
+A package has PREFIX if it defines any symbol that has PREFIX.
+
+- If =symtable-sep-rx= matches PREFIX's end, then the symbol has
+PREFIX if the symbol starts with PREFIX.
+
+- If =symtable-sep-rx= does not match PREFIX's end, then the symbol
+has PREFIX either if it's equal to PREFIX, or if it starts with
+PREFIX followed by something that matches =symtable-sep-rx=.
+
+*** Query any regexp
+
+**** symtable-query-rx =(horhf rx)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-query-rx
+:END:
+
+Return list of HORHF packages that have a symbol matching RX.
+
+HORHF is either a hash table or a file containing one.
+
+For KEYS and VALUES of HORHF, see [[#symtable-h-make][symtable-h-make]].
+
+** Create hash table
+
+*** Select input interactively and create output
+
+**** symtable-select =(&optional h-file)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-select
+:END:
+
+Read H-FILE and convert it.
+
+*** From pack→symbols to symbol→packages hash tables
+
+**** symtable-h-write =(horhf htable-file &optional h-fmt)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-h-write
+:END:
+
+Given HORHF, write HTABLE-FILE.
+
+HORHF is either a hash table or a file containing one.
+
+For KEYS and VALUES of HORHF, see [[#symtable-h-make][symtable-h-make]].
+
+H-FMT is the hash table format to use for writing the file.
+When nil, default to :h*.
+
+**** symtable-h-make =(horhf)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-h-make
+:END:
+
+Given HORHF in packsyms format, output sympacks hash table.
+
+HORHF is either a hash table or a file containing one.
+
+HORHF's every KEY is a package, and its VALUE is a list of symbols
+of a certain kind (e.g. functions) defined by the package. The keys
+and list elements may be passed as either strings or symbols.
+
+In the sympacks output, every symbol from the input's value's list
+will become a KEY, and its VALUE will be the list of packages that
+define that symbol.
 
 #+name: examples-symtable-h-make
 #+begin_src emacs-lisp :exports code :eval no
@@ -51,39 +238,96 @@ SymTable also has functions to search the result table using regular expressions
 => t
 #+end_src
 
-To test a new input file, run =M-x symtable-select= (for example, with primitives.el).
+** See README
 
-See dev/examples.el for query examples, since these depend on input and output files.
+*** symtable-see-readme =(&optional heading narrow)=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-see-readme
+:END:
+
+Open symtable's README.org file.
+
+Search for the file in symtable.el's directory.
+
+If found, open it read-only.
+
+If optional argument HEADING is passed, try to navigate to the
+heading after opening it. HEADING should be a string.
+
+If optional argument NARROW is non-nil, narrow to that heading.
+This argument has no effect if HEADING is nil or not found.
+
+*** symtable-see-news =()=
+:PROPERTIES:
+:CUSTOM_ID:          symtable-see-news
+:END:
+
+See the News in symtable's README.org file.
 
 * Install
 :PROPERTIES:
-:custom_id: install
+:custom_id:          install
 :END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
 
 Having downloaded and installed the package and its dependencies, adapt the configurations below to your =init.el= file.
 
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :exports code :eval no
 (use-package symtable :demand t)
 #+end_src
 
 Alternatively:
 
-#+begin_src emacs-lisp
+#+begin_src emacs-lisp :exports code :eval no
 (require 'symtable)
 #+end_src
 
 * Contributing
 :PROPERTIES:
-:custom_id: contributing
+:custom_id:          contributing
 :END:
 
 See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
 
+* News
+:PROPERTIES:
+:custom_id:          news
+:END:
+
+** 0.2.0 (unreleased — not yet tagged)
+:PROPERTIES:
+:custom_id:          news-0.2.0
+:END:
+
+*** New function
+
+**** [[#symtable-see-news][symtable-see-news]]
+
+*** Improvements in docstrings
+
+** 0.1.0
+:PROPERTIES:
+:custom_id:          news-0.1.0
+:END:
+
+*** Release
+
+* See also
+:PROPERTIES:
+:custom_id:          see-also
+:END:
+
+** Other packages
+:PROPERTIES:
+:custom_id:          other-packages
+:END:
+
+[[https://flandrew.srht.site/listful/sw-emacs-symtree.html][SymTree]], which is another package I wrote, complements this one.
+
 * License
 :PROPERTIES:
-:custom_id: license
+:custom_id:          license
 :END:
 
 This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].

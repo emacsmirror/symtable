@@ -1,0 +1,124 @@
+# (and (require 'orgreadme-fy) (orgreadme-fy-make-new-readme))
+# To create README.org and open it, simply C-x C-e right here ^
+#
+#+title:   SymTable
+#+options: prop:t  num:nil  eval:no  -:nil  toc:nil  timestamp:nil
+#+toc:     headlines t
+
+* Overview
+:PROPERTIES:
+:custom_id: overview
+:END:
+
+SymTable is a tool to convert a specific kind of flat hash table into another.
+
+It has a narrow focus; it deals with a very specific task.
+
+It transforms an input hash table where:
+- keys are package names
+- values are a list of symbols defined by that package
+
+into an output hash table where:
+- keys are every element of the input values' lists (as strings)
+- values are a list of the keys originally associated with them (as symbols)
+
+SymTable also has functions to search the result table using regular expressions.
+
+Usage examples? See:
+- [[#symtable-h-make][symtable-h-make]] for hash table input/output
+- [[#symtable-query-pre-demo][symtable-query-pre-demo]] and [[#symtable-query-rx-demo][symtable-query-rx-demo]] for prefix querying
+
+* Summary of callables
+:PROPERTIES:
+:custom_id: summary-of-callables
+:END:
+
+Here's an overview of this package's callables:
+
+#+begin_src emacs-lisp :exports results :results raw
+(orgreadme-fy-libfile->orgstr
+ "symtable.el"
+ (list :output-type   'table
+       :describe-fun #'symtable--describe
+       :include-pred  (lambda (fun) (s-match "^symtable-[^-]" fun))))
+#+end_src
+
+They're described in more detail below.
+
+#+begin_src emacs-lisp :exports results :results raw
+(orgreadme-fy-libfile->orgstr
+ "symtable.el"
+ (list :root-level            1
+       :output-type   'describe
+       :describe-fun #'symtable--describe
+       :include-pred  (lambda (fun) (s-match "^symtable-[^-]" fun))
+       :only-with-examples  nil))
+#+end_src
+* Install
+:PROPERTIES:
+:custom_id: install
+:END:
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for the most up-to-date instructions on how to download and install any of my Emacs packages.
+
+Having downloaded and installed the package and its dependencies, adapt the configurations below to your =init.el= file.
+
+#+begin_src emacs-lisp
+(use-package symtable :demand t)
+#+end_src
+
+Alternatively:
+
+#+begin_src emacs-lisp
+(require 'symtable)
+#+end_src
+
+* Contributing
+:PROPERTIES:
+:custom_id: contributing
+:END:
+
+See my page [[https://flandrew.srht.site/listful/software.html][Software]] for information about how to contribute to any of my Emacs packages.
+
+* News
+:PROPERTIES:
+:custom_id: news
+:END:
+** 0.2.0 (unreleased — not yet tagged)
+:PROPERTIES:
+:custom_id: news-0.2.0
+:END:
+*** New function
+**** [[#symtable-see-news][symtable-see-news]]
+*** Improvements in docstrings
+** 0.1.0
+:PROPERTIES:
+:custom_id: news-0.1.0
+:END:
+*** Release
+
+* See also
+:PROPERTIES:
+:custom_id: see-also
+:END:
+
+** Other packages
+:PROPERTIES:
+:custom_id: other-packages
+:END:
+
+[[https://flandrew.srht.site/listful/sw-emacs-symtree.html][SymTree]], which is another package I wrote, complements this one.
+
+* License
+:PROPERTIES:
+:custom_id: license
+:END:
+
+This project follows the [[https://reuse.software/][REUSE]] [[https://reuse.software/spec][Specification]] ([[https://reuse.software/faq][FAQ]]), which in turn is built upon [[https://spdx.org][SPDX]].
+
+Therefore, license and copyright information can be found in:
+- each file's comment header, or
+- an adjacent file of the same name with the additional extension =.license=, or
+- the =.reuse/dep5= file
+
+The full text of the licenses can be found in the =LICENSES= subdirectory.
