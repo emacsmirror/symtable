@@ -9,7 +9,7 @@
 ;; Keywords:  lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.2-git
+;; Package-Version:  0.2.0.1
 ;; Package-Requires: ((emacs "26.1") (xht "1.0.5") (dash "2.15") (s "1.12"))
 ;;---------------------------------------------------------------------------
 
