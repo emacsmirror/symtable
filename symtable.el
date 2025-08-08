@@ -5,12 +5,12 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2024-11-08
-;; Updated:   2025-01-02
+;; Updated:   2025-08-08
 ;; Keywords:  lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.1.1
-;; Package-Requires: ((emacs "26.1") (xht "1.0.5"))
+;; Package-Version:  0.1.2-git
+;; Package-Requires: ((emacs "26.1") (xht "1.0.5") (dash "2.15") (s "1.12"))
 ;;---------------------------------------------------------------------------
 
 ;; SPDX-License-Identifier: GPL-3.0-or-later
@@ -52,7 +52,9 @@
 ;;; Code:
 ;;;; Libraries
 
+(require 's)
 (require 'xht)       ; <---also by the author of this package
+(require 'dash)
 (require 'lisp-mnt)  ; ‘lm-summary’, ‘lm-homepage’, ‘lm-version’, ‘lm-header’
 
 
