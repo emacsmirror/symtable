@@ -113,12 +113,13 @@ The table comes from out/%s.el, where %s is ‘symtable-default-in’."
   (let ((htbl-file (format "out/%s.el" symtable-default-in)))
     (symtable-query-rx htbl-file rx)))
 
+
 ;;;;;; Query prefixes
 
 (defun symtable-query-pre (horhf prefix)
-  "Return HORHF packages that have PREFIX.
+  "Return list of HORHF packages that have PREFIX.
+HORHF is either a hash table or a file containing one.
 
-For the meaning of HORHF, see ‘symtable--read-h’.
 For KEYS and VALUES of HORHF, see ‘symtable-h-make’.
 
 A package has PREFIX if it defines any symbol that has PREFIX.
@@ -140,11 +141,13 @@ PREFIX followed by something that matches ‘symtable-sep-rx’."
         (format "^%s" pre)
       (format "^%s$\\|^%s%s" pre pre sep))))
 
+
 ;;;;;; Query any regexp
 
 (defun symtable-query-rx (horhf rx)
-  "Return HORHF packages that have a symbol matching RX.
-For the meaning of HORHF, see ‘symtable--read-h’.
+  "Return list of HORHF packages that have a symbol matching RX.
+HORHF is either a hash table or a file containing one.
+
 For KEYS and VALUES of HORHF, see ‘symtable-h-make’."
   (let ((htbl  (symtable--read-h horhf))
         (res-h (h-new 1)))
@@ -180,7 +183,8 @@ For KEYS and VALUES of HORHF, see ‘symtable-h-make’."
 
 (defun symtable-h-write (horhf htable-file &optional h-fmt)
   "Given HORHF, write HTABLE-FILE.
-For the meaning of HORHF, see ‘symtable--read-h’.
+HORHF is either a hash table or a file containing one.
+
 For KEYS and VALUES of HORHF, see ‘symtable-h-make’.
 
 H-FMT is the hash table format to use for writing the file.
@@ -190,7 +194,7 @@ When nil, default to :h*."
 
 (defun symtable-h-make (horhf)
   "Given HORHF in packsyms format, output sympacks hash table.
-For the meaning of HORHF, see ‘symtable--read-h’.
+HORHF is either a hash table or a file containing one.
 
 HORHF's every KEY is a package, and its VALUE is a list of symbols
 of a certain kind (e.g. functions) defined by the package. The keys
